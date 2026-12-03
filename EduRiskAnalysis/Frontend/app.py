@@ -134,7 +134,9 @@ def load_student_data():
 
 # Load student data
 student_df = load_student_data()
-        
+student_df.insert(0, "Order", range(1, len(student_df) + 1))
+student_df = student_df.set_index("Order")
+
 # Add risk level function
 def get_risk_level(score, attendance):
     if score < 60 or attendance < 60:
@@ -258,7 +260,7 @@ elif selected_page == "Dashboard":
 
     st.subheader("Student Records")
     st.write("This table shows student data loaded from students.csv.")
-    st.dataframe(student_df)
+    st.dataframe(student_df, hide_index=True)
     csv = student_df.to_csv(index=False)
     pdf_bytes = create_pdf_report(student_df, "student_data.pdf")
     st.download_button(
@@ -310,10 +312,10 @@ elif selected_page == "Student Data":
     st.write(student_df.columns.tolist())
 
     st.write("First 5 Rows:")
-    st.dataframe(student_df.head())
+    st.dataframe(student_df.head(), hide_index=True)
 
     st.subheader("Full Student Dataset")
-    st.dataframe(student_df)
+    st.dataframe(student_df, hide_index=True)
     
     # Add download buttons
     csv = student_df.to_csv(index=False)
